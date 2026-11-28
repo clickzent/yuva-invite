@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sashti Yugan - 1st Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#f4eeff; color:#2b1b4d; font-family:"Baloo 2",sans-serif; font-size:18px; text-align:center; }
+  section { max-width:520px; margin:0 auto; padding:50px 22px; }
+  h2 { font-size:26px; margin:0 0 14px; }
+
+  /* HERO + BALLOONS */
+  .hero { position:relative; overflow:hidden; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; max-width:none; }
+  .hero > *:not(.balloon) { position:relative; z-index:2; }
+  .small { font-size:20px; letter-spacing:3px; text-transform:uppercase; color:#6b5a8e; margin:0; }
+  .name { font-family:"Pacifico",cursive; font-size:clamp(48px,14vw,80px); margin:6px 0; line-height:1.2;
+          background:linear-gradient(90deg,#e8437a,#ff8a3d,#7b5cff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .first { font-size:26px; font-weight:800; margin:0; }
+  .hint { position:absolute; bottom:20px; font-size:15px; color:#6b5a8e; z-index:2; }
+
+  .balloon { position:absolute; bottom:-160px; width:56px; height:68px; border-radius:50% 50% 48% 48% / 58% 58% 42% 42%;
+             background:var(--c); animation:rise 10s linear infinite; z-index:1; }
+  .balloon::before { content:""; position:absolute; left:50%; top:100%; transform:translateX(-50%);
+             border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:9px solid var(--c); }
+  .balloon::after { content:""; position:absolute; left:50%; top:calc(100% + 9px); width:2px; height:70px; background:#8a7aa8; opacity:.6; }
+  @keyframes rise {
+    0%   { transform:translate(0,0); }
+    25%  { transform:translate(14px,-35vh); }
+    50%  { transform:translate(-14px,-70vh); }
+    75%  { transform:translate(12px,-105vh); }
+    100% { transform:translate(0,-140vh); }
+  }
+
+  /* MESSAGE CARD */
+  .card { background:#fff; border-radius:22px; padding:28px 22px; box-shadow:0 8px 30px rgba(43,27,77,.15); }
+  .card h2 { color:#e8437a; font-size:28px; }
+  .card p { margin:0; font-size:19px; }
+
+  /* SCRATCH */
+  .scratch { position:relative; height:150px; border-radius:22px; overflow:hidden; background:#fff;
+             box-shadow:0 8px 30px rgba(43,27,77,.15); display:flex; flex-direction:column; justify-content:center; align-items:center; }
+  .scratch .d { font-size:30px; font-weight:800; }
+  .scratch .t { font-size:20px; color:#6b5a8e; }
+  canvas { position:absolute; left:0; top:0; width:100%; height:100%; touch-action:none; transition:opacity .8s; }
+  canvas.done { opacity:0; pointer-events:none; }
+
+  /* LOCATION */
+  .venue { font-size:22px; font-weight:800; margin:0 0 18px; }
+  .btn { display:inline-block; background:#e8437a; color:#fff; text-decoration:none; font-weight:700; padding:13px 26px; border-radius:999px; }
+
+  /* FOOTER */
+  footer { padding:40px 22px 60px; color:#6b5a8e; }
+  footer b { display:block; color:#2b1b4d; font-size:22px; margin-top:6px; }
+
+  /* MUSIC BUTTON */
+  .mus { position:fixed; top:12px; right:12px; z-index:10; border:0; border-radius:999px; padding:8px 16px; background:#fff; color:#2b1b4d;
+         font:700 16px "Baloo 2",sans-serif; box-shadow:0 4px 16px rgba(43,27,77,.2); cursor:pointer; }
+</style>
+</head>
+<body>
+
+<button class="mus" id="mus">🎵 Tap for music</button>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <p class="small">You’re invited to</p>
+  <h1 class="name">Sashti Yugan</h1>
+  <p class="first">1st Birthday 🎂</p>
+  <div class="hint">Scroll down</div>
+</header>
+
+<!-- 2. MESSAGE -->
+<section>
+  <div class="card">
+    <h2>A Year Full of Blessings</h2>
+    <p>Together with <b>PARENTS NAMES</b>, we warmly invite you to celebrate the first birthday of <b>Sashti Yugan</b>. We would love for you to share in our joy and cake.</p>
+  </div>
+</section>
+
+<!-- 3. DATE SCRATCH -->
+<section>
+  <h2>Save the date</h2>
+  <div class="scratch" id="box">
+    <div class="d">SATURDAY, 20 DECEMBER</div>   <!-- date maathu -->
+    <div class="t">6:00 PM onwards</div>           <!-- time maathu -->
+    <canvas id="sc"></canvas>
+  </div>
+</section>
+
+<!-- 4. LOCATION -->
+<section>
+  <h2>Location</h2>
+  <p class="venue">VENUE NAME &amp; ADDRESS</p>      <!-- venue maathu -->
+  <a class="btn" target="_blank" href="https://www.google.com/maps">Open in Google Maps</a>   <!-- map link maathu -->
+</section>
+
+<!-- 5. COMPLIMENTS -->
+<footer>
+  With best compliments from
+  <b>Friends &amp; Relatives</b>
+</footer>
+
+<script>
+// balloons
+const hero = document.querySelector(".hero");
+const cols = ["#ff5d8f","#ffc233","#2ec4b6","#7b5cff","#ff8a3d","#4cc9f0"];
+for (let i = 0; i < 14; i++) {
+  const b = document.createElement("div");
+  b.className = "balloon";
+  b.style.left = Math.random() * 90 + "%";
+  b.style.setProperty("--c", cols[i % cols.length]);
+  b.style.animationDuration = (9 + Math.random() * 6) + "s";
+  b.style.animationDelay = "-" + (Math.random() * 12) + "s";
+  hero.appendChild(b);
+}
+
+// scratch card
+const c = document.getElementById("sc"), x = c.getContext("2d");
+let drawing = false, last = null, revealed = false;
+function init() {
+  const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  c.width = r.width * d; c.height = r.height * d;
+  x.setTransform(d, 0, 0, d, 0, 0);
+  const g = x.createLinearGradient(0, 0, r.width, r.height);
+  g.addColorStop(0, "#c3c3d3"); g.addColorStop(.5, "#f1f1f8"); g.addColorStop(1, "#b0b0c4");
+  x.fillStyle = g; x.fillRect(0, 0, r.width, r.height);
+  x.fillStyle = "#62627a"; x.font = "700 22px sans-serif"; x.textAlign = "center";
+  x.fillText("Scratch here", r.width / 2, r.height / 2 + 8);
+}
+function pos(e) { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+function scratch(p) {
+  x.globalCompositeOperation = "destination-out"; x.lineWidth = 40; x.lineCap = "round";
+  x.beginPath(); x.moveTo(last.x, last.y); x.lineTo(p.x + .1, p.y + .1); x.stroke(); last = p;
+}
+function check() {
+  if (revealed) return;
+  const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0, t = 0;
+  for (let i = 3; i < d.length; i += 64) { t++; if (d[i] === 0) n++; }
+  if (n / t > .45) { revealed = true; c.classList.add("done"); }
+}
+c.addEventListener("pointerdown", e => { drawing = true; last = pos(e); c.setPointerCapture(e.pointerId); scratch(last); });
+c.addEventListener("pointermove", e => { if (drawing) scratch(pos(e)); });
+["pointerup", "pointercancel"].forEach(t => c.addEventListener(t, () => { drawing = false; check(); }));
+window.addEventListener("load", init);
+
+// birthday music (Happy Birthday tune)
+const SONG = [[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],
+              [392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+const mus = document.getElementById("mus");
+let ac = null, playing = false, timer = null, asked = false;
+function loop() {
+  if (!playing) return;
+  let t = ac.currentTime + .1; const t0 = t;
+  SONG.forEach(([f, b]) => {
+    const o = ac.createOscillator(), g = ac.createGain(), d = b * .5;
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + d * .95);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d); t += d;
+  });
+  timer = setTimeout(loop, (t - t0 + 1.5) * 1000);
+}
+function play() { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); playing = true; mus.textContent = "🔊 Music on"; loop(); }
+function stop() { playing = false; clearTimeout(timer); if (ac) { ac.close(); ac = null; } mus.textContent = "🔇 Music off"; }
+mus.addEventListener("click", () => { asked = true; playing ? stop() : play(); });
+document.addEventListener("pointerdown", e => { if (asked || e.target.closest("#mus")) return; asked = true; play(); });
+</script>
+</body>
+</html>
