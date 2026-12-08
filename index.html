@@ -56,6 +56,8 @@
   /* MUSIC BUTTON */
   .mus { position:fixed; top:12px; right:12px; z-index:10; border:0; border-radius:999px; padding:8px 16px; background:#fff; color:#2b1b4d;
          font:700 16px "Baloo 2",sans-serif; box-shadow:0 4px 16px rgba(43,27,77,.2); cursor:pointer; }
+.brand{position:fixed;right:12px;bottom:12px;z-index:10;background:#2b1b4d;color:#fff;font:700 14px "Baloo 2",sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 4px 16px rgba(43,27,77,.3)}
+.photo{display:block;margin:0 auto;width:100%;max-width:300px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 30px rgba(43,27,77,.2)}
 </style>
 </head>
 <body>
@@ -165,5 +167,6 @@ function stop() { playing = false; clearTimeout(timer); if (ac) { ac.close(); ac
 mus.addEventListener("click", () => { asked = true; playing ? stop() : play(); });
 document.addEventListener("pointerdown", e => { if (asked || e.target.closest("#mus")) return; asked = true; play(); });
 </script>
+  <div class="brand">Made by Clickzent</div>
 </body>
 </html>
