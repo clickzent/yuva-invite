@@ -168,6 +168,5 @@ function stop() { playing = false; clearTimeout(timer); if (ac) { ac.close(); ac
 mus.addEventListener("click", () => { asked = true; playing ? stop() : play(); });
 document.addEventListener("pointerdown", e => { if (asked || e.target.closest("#mus")) return; asked = true; play(); });
 </script>
-  <div class="brand">Made by Clickzent</div>
 </body>
 </html>
